@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cours — Les directives DSP et l&#x27;espace SEPA</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+td:first-child{white-space:normal}td p,th p{margin:0}ul{padding-left:22px}li{margin:4px 0}</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">IOBSP Niveau 2 · Bloc 2<span>/</span>Journée 2 — Services de paiement<span>/</span>Module 2</div><h1>Les directives DSP et l&#x27;espace SEPA</h1><p class="sous">Programme officiel — module B.3 · Durée estimée : 1 h · Journée 2 — Services de paiement</p></div></header>
+<main class="wrap">
+
+<div class="enc ok"><span class="t">OBJECTIFS DE LA SÉQUENCE</span><p>1. Situer la DSP1, la DSP2 et l'horizon DSP3 / PSR, et dire lequel de ces textes est applicable.</p><p>2. Expliquer ce que la DSP2 a apporté : open banking, authentification forte, franchise abaissée.</p><p>3. Délimiter l'espace SEPA et citer ses quatre instruments.</p><p>4. Restituer les apports du règlement 2024/886 : gratuité de l'instantané, vérification du bénéficiaire.</p></div>
+<h2><span class="num">1</span>Trois textes, une trajectoire</h2>
+<p>Le droit des paiements européen s'est construit en trois temps, avec une constante : ouvrir le marché à la concurrence, tout en protégeant l'utilisateur.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Texte</strong></th>
+<th><strong>Ce qu'il a fait</strong></th>
+<th><strong>État</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DSP1 — directive 2007/64/CE</strong></td>
+<td>Crée le statut d'établissement de paiement et met fin au monopole bancaire sur les paiements. Harmonise les délais d'exécution et les responsabilités. Transposée par l'ordonnance du 15 juillet 2009.</td>
+<td>Abrogée, remplacée par la DSP2.</td>
+</tr>
+<tr>
+<td><strong>DSP2 — directive (UE) 2015/2366</strong></td>
+<td>Crée l'open banking (initiation de paiement, information sur les comptes), impose l'authentification forte, abaisse la franchise de 150 € à 50 €, renforce la transparence. Transposée par l'ordonnance du 9 août 2017, applicable depuis le 13 janvier 2018.</td>
+<td>EN VIGUEUR — c'est le droit applicable, et c'est ce qui tombe à l'examen.</td>
+</tr>
+<tr>
+<td><strong>DSP3 + règlement PSR</strong></td>
+<td>Refonte complète : la DSP3 gouvernera les agréments et la supervision, le règlement PSR — d'application directe — gouvernera les règles de conduite. Fusion des statuts d'établissement de paiement et de monnaie électronique, vérification IBAN/nom généralisée, responsabilité élargie en cas de fraude.</td>
+<td>PAS ENCORE APPLICABLE. Proposition de juin 2023, accord politique provisoire en novembre 2025, adoption définitive en cours, application pas avant 2028.</td>
+</tr>
+</tbody>
+</table>
+<div class="enc al"><span class="t">POINT DE VIGILANCE</span><h3>Ne vous laissez pas égarer</h3><p>Beaucoup d'articles de presse et de sites professionnels annoncent la DSP3 comme « adoptée » ou « entrée en application ». C'est inexact à ce jour. Le texte n'est pas encore publié au Journal officiel de l'Union européenne, et les États disposeront ensuite d'environ vingt et un mois pour transposer la directive : pas d'application avant 2028. Pour votre examen comme pour votre pratique : la DSP2 est le droit applicable. La DSP3 est un horizon à connaître, pas une règle à appliquer.</p></div>
+<h2><span class="num">2</span>Ce que la DSP2 a changé</h2>
+<h2>L'open banking</h2>
+<p>La DSP2 a créé deux services qui ouvrent le compte bancaire à des tiers, sur consentement exprès du client.</p>
+<ul>
+<li><p>Le service d'initiation de paiement : un prestataire tiers déclenche un virement depuis le compte du client, sans jamais détenir les fonds. C'est le mécanisme du « paiement par virement » proposé en ligne, alternative à la carte.</p></li>
+<li><p>Le service d'information sur les comptes : un prestataire agrège les données de plusieurs comptes pour en restituer une vision consolidée. Il ne fait que lire — d'où un régime allégé : il est enregistré, non agréé.</p></li>
+</ul>
+<p>La banque teneuse de compte ne peut pas refuser l'accès à ces prestataires dès lors qu'ils sont régulièrement enregistrés et que le client a consenti. Elle doit mettre à disposition une interface dédiée. C'est le cœur de la logique d'ouverture — et c'est aussi ce que la DSP3 entend renforcer, l'exécution des standards d'API s'étant révélée très inégale d'un État à l'autre.</p>
+<h2>L'authentification forte du client</h2>
+<p>L'article L. 133-44 du code monétaire et financier impose au prestataire d'appliquer une authentification forte lorsque le payeur accède à son compte en ligne, initie une opération de paiement électronique, ou exécute une action à distance susceptible de comporter un risque de fraude.</p>
+<div class="enc"><span class="t">À RETENIR</span><h3>Deux facteurs sur trois, indépendants</h3><p>L'authentification forte repose sur au moins deux éléments appartenant à des catégories différentes : la connaissance (ce que le client sait — un mot de passe, un code), la possession (ce qu'il détient — un téléphone, une carte), et l'inhérence (ce qu'il est — une empreinte, un visage). Les éléments doivent être indépendants : la compromission de l'un ne doit pas compromettre les autres. Un code envoyé par SMS lu sur le téléphone qui sert aussi à valider n'assure pas cette indépendance — c'est précisément pourquoi les banques ont migré vers la validation dans l'application.</p></div>
+<p>La sanction du défaut d'authentification forte est redoutable pour le professionnel : lorsque le prestataire n'exige pas d'authentification forte, le payeur ne supporte aucune perte, sauf agissement frauduleux de sa part. Et lorsque c'est le bénéficiaire ou son prestataire qui n'accepte pas l'authentification forte, il rembourse le préjudice financier causé au prestataire du payeur.</p>
+<h2>La protection renforcée de l'utilisateur</h2>
+<p>La DSP2 a abaissé la franchise supportée par le payeur en cas d'opération non autorisée consécutive à la perte ou au vol de son instrument, de 150 € à 50 €. Elle a aussi précisé le délai de remboursement : immédiatement, et au plus tard à la fin du premier jour ouvrable suivant. Ces règles sont détaillées en séquence 6.</p>
+<h2><span class="num">3</span>L'espace SEPA</h2>
+<p>SEPA — Single Euro Payments Area — est l'espace unique de paiement en euros. Son principe : à l'intérieur de la zone, un paiement en euros transfrontalier s'exécute aux mêmes conditions, dans les mêmes délais et au même prix qu'un paiement national. Le règlement (UE) 260/2012 en a fixé les règles et imposé la migration, achevée le 1er août 2014.</p>
+<div class="enc al"><span class="t">POINT DE VIGILANCE</span><h3>SEPA n'est pas l'Union européenne</h3><p>L'espace SEPA dépasse largement l'UE. Il comprend les 27 États membres, plus l'Islande, la Norvège et le Liechtenstein — qui forment avec eux l'Espace économique européen —, mais aussi la Suisse, Andorre, Monaco, Saint-Marin, le Vatican et le Royaume-Uni, qui en fait toujours partie malgré le Brexit. D'autres États l'ont rejoint récemment. Ne confondez pas non plus SEPA et zone euro : certaines obligations, comme la vérification du bénéficiaire, s'appliquent d'abord à la zone euro. Et retenez surtout l'EEE, car c'est lui qui commande le délai de contestation de 13 mois.</p></div>
+<p>Quatre instruments structurent l'espace SEPA :</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Instrument</strong></th>
+<th><strong>Ce qu'il est</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCT — SEPA Credit Transfer</td>
+<td>Le virement SEPA classique. Exécution en un jour ouvrable au maximum ; deux jours ouvrables si l'ordre est donné sur support papier.</td>
+</tr>
+<tr>
+<td>SCT Inst — SEPA Instant Credit Transfer</td>
+<td>Le virement instantané : les fonds sont à disposition du bénéficiaire en dix secondes au maximum, 24 heures sur 24, tous les jours de l'année.</td>
+</tr>
+<tr>
+<td>SDD Core — SEPA Direct Debit Core</td>
+<td>Le prélèvement destiné aux particuliers. Il ouvre un droit au remboursement inconditionnel pendant huit semaines.</td>
+</tr>
+<tr>
+<td>SDD B2B — SEPA Direct Debit Business to Business</td>
+<td>Le prélèvement entre professionnels. Pas de remboursement inconditionnel : le débiteur professionnel renonce à ce droit, et sa banque vérifie le mandat avant tout débit.</td>
+</tr>
+</tbody>
+</table>
+<p>L'IBAN et le BIC identifient les comptes. Le règlement interdit la discrimination par l'IBAN : un créancier ne peut pas refuser un IBAN d'un autre État membre au motif qu'il n'est pas national. C'est une infraction encore fréquente, et sanctionnée.</p>
+<h2><span class="num">4</span>Le règlement 2024/886 — l'instantané pour tous</h2>
+<p>Le règlement (UE) 2024/886 du 13 mars 2024 a profondément fait bouger les lignes, sur deux points que vous devez connaître.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Apport</strong></th>
+<th><strong>Depuis</strong></th>
+<th><strong>Contenu</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>La gratuité de l'instantané</strong></td>
+<td>9 janvier 2025</td>
+<td>Les frais facturés pour l'envoi et la réception d'un virement instantané ne peuvent pas être supérieurs à ceux facturés pour un virement classique. Et toute banque qui propose le virement classique doit proposer l'instantané.</td>
+</tr>
+<tr>
+<td><strong>La vérification du bénéficiaire (VoP)</strong></td>
+<td>9 octobre 2025</td>
+<td>Avant l'exécution de tout virement SEPA — classique ou instantané —, la banque du payeur interroge automatiquement celle du bénéficiaire pour vérifier la concordance entre le nom saisi et l'IBAN. Elle confirme, signale une correspondance approchante, ou alerte. La vérification est gratuite et s'applique quel que soit le canal.</td>
+</tr>
+</tbody>
+</table>
+<div class="enc ci"><span class="t">EXEMPLE</span><h3>Ce que la VoP change au comptoir</h3><p>Le client qui enregistrait son bénéficiaire sous « Maman » ou « Compta fournisseur » ne peut plus le faire : il doit saisir le nom et le prénom exacts pour une personne physique, la dénomination sociale exacte pour une personne morale. C'est une gêne — et c'est aussi la meilleure arme contre la fraude au faux RIB, qui consiste précisément à substituer un IBAN sous un nom légitime. En zone euro, l'obligation s'applique depuis le 9 octobre 2025 ; les États de l'espace SEPA hors zone euro l'appliqueront au plus tard le 9 juillet 2027.</p></div>
+<div class="enc al"><span class="t">POINT DE VIGILANCE</span><h3>Le revers de l'instantané</h3><p>Un virement instantané est irrévocable : une fois les fonds crédités, il n'y a pas de retour en arrière. La rapidité qui séduit le client est aussi ce qui rend la fraude au faux conseiller bancaire si dévastatrice. Le devoir de mise en garde s'exerce ici pleinement : un client qui vous annonce un virement instantané important vers un bénéficiaire nouveau doit être alerté, et l'alerte doit être tracée.</p></div>
+<h2><span class="num">5</span>L'horizon DSP3 et PSR</h2>
+<p>Le paquet proposé par la Commission en juin 2023 remplacera la DSP2 et la directive monnaie électronique par deux textes. La DSP3, directive, gouvernera les agréments, la supervision prudentielle et les licences. Le PSR, règlement d'application directe, gouvernera les règles de conduite : authentification forte, transparence, standards d'open banking, responsabilité en cas de fraude. Cette architecture vise à supprimer les divergences nationales nées de la transposition.</p>
+<p>Trois changements méritent d'être retenus dès aujourd'hui, car ils dessinent le métier de demain : la fusion des statuts, les établissements de monnaie électronique devenant une sous-catégorie d'établissements de paiement soumise à un nouvel agrément ; la vérification IBAN/nom généralisée à tous les virements ; et surtout l'extension de la responsabilité, la fraude par manipulation du payeur — celle où le client vire lui-même les fonds parce qu'on l'a trompé — devant être traitée comme une opération non autorisée, donc remboursée.</p>
+<div class="enc"><span class="t">À RETENIR</span><h3>Ce qu'il faut savoir dire</h3><p>« La DSP2 est le droit applicable. La DSP3 et le règlement PSR ont fait l'objet d'un accord politique provisoire en novembre 2025 ; l'adoption définitive est en cours et l'application n'est pas attendue avant 2028. Ils renforceront la lutte contre la fraude, harmoniseront l'open banking et fusionneront les statuts d'établissement de paiement et de monnaie électronique. » Cette phrase suffit : ne vous aventurez pas plus loin sur un texte non publié.</p></div>
+<h2>L'essentiel de la séquence</h2>
+<ol type="1">
+<li><p>La DSP2 (2015/2366), transposée par l'ordonnance du 9 août 2017 et applicable depuis le 13 janvier 2018, est le droit en vigueur.</p></li>
+<li><p>La DSP2 a créé l'open banking, imposé l'authentification forte et abaissé la franchise de 150 € à 50 €.</p></li>
+<li><p>L'authentification forte repose sur au moins deux facteurs indépendants parmi : connaissance, possession, inhérence.</p></li>
+<li><p>SEPA dépasse l'Union européenne : il inclut notamment la Suisse, Monaco et le Royaume-Uni.</p></li>
+<li><p>Règlement 2024/886 : gratuité du virement instantané depuis le 9 janvier 2025, vérification du bénéficiaire depuis le 9 octobre 2025.</p></li>
+<li><p>DSP3 et PSR : accord politique en novembre 2025, application pas avant 2028 — pas encore applicables.</p></li>
+</ol>
+<div class="enc"><span class="t">CE QUI TOMBE À L'EXAMEN</span><p>1. DSP2 = ordonnance du 9 août 2017, applicable depuis le 13 janvier 2018.</p><p>2. La franchise est de 50 € depuis la DSP2 — l'ancien montant de 150 € circule encore, c'est un piège.</p><p>3. L'authentification forte : deux facteurs sur trois, indépendants entre eux.</p><p>4. Le virement SEPA classique s'exécute en un jour ouvrable ; deux jours ouvrables sur support papier.</p><p>5. SEPA n'est pas l'UE, et n'est pas la zone euro : ce sont trois périmètres distincts.</p><p>6. La DSP3 n'est pas applicable. Ne l'annoncez jamais comme du droit positif.</p></div>
+<div class="enc ok"><span class="t">Et maintenant</span><p>Faites l&#x27;exercice d&#x27;entraînement du module : il porte sur les mêmes notions. Passez ensuite au QCM du module.</p></div>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
